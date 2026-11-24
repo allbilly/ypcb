@@ -71,7 +71,8 @@ echo "Loading runtime overlay on $node with Python usbfs helper..."
 if ! python3 "$stage2" --device "$node" --helper "$helper" --overlay "$overlay" \
     --timeout 10000 --verbose >"$logs/overlay.log" 2>&1; then
     tail -20 "$logs/overlay.log" >&2
-    die 'Overlay upload failed; replug before retrying.'
+    bus=${node#/dev/bus/usb/}; bus=${bus%%/*}; dev=${node##*/}
+    die "Overlay upload failed; try 'usbreset ${bus}/${dev}', then rerun; if it persists, replug the DLC10."
 fi
 sleep 1
 if ! "$ofl" --cable xilinxPlatformCableUsb "${misc_device[@]}" \

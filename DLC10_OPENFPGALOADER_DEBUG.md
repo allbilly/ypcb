@@ -34,6 +34,28 @@ programming was performed in this review. The hardware results below describe
 the older implementation and do not qualify these source revisions or the
 current cable/board state. Historical `/tmp` log paths may no longer exist.
 
+## USB reset recovery (2026-11-25)
+
+On 2026-11-25 the runtime overlay failed with
+`xpcu_stage2: request=0xa0 address=0xe600: Protocol error`; the reference
+`fxload` fallback failed at the same control transfer with
+`can't modify CPUCS: Protocol error`.
+
+A standard USB reset of the enumerated node cleared the stuck cable:
+
+```sh
+lsusb -d 03fd:
+usbreset 001/070        # use the current bus/device
+bash dlc10-init.sh
+```
+
+`usbreset` is `/usr/bin/usbreset` on this host. The reset recovered the overlay
+upload (`FX2 6109`, `CPLD feff`), after which JTAG detection ran but still
+reported `status 00 connected: no`, IDCODE `0x00000000`, and `TDO is stuck at 0`.
+That remaining failure is the **FPGA target**, not the cable: the YPCB must be
+powered/connected. If `usbreset` does not clear the control-transfer error,
+physically replug the DLC10; the older replug procedure remains valid.
+
 ## Fedora answer: source fix versus working procedure
 
 **Latest Python cold-start test (2026-09-17): PASSED.** Physical replug was confirmed as `03fd:0013`, bus 001 device 048. Running `bash dlc10-init.sh` directly, without fxload or Vivado, transitioned to `03fd:0008` device 049 and detected `status 43`, IDCODE `0x23751093`, XC7K480T, IR length 6; wrapper exit 0. Logs: `/tmp/dlc10-init.dys11v/{boot,overlay,detect}.log`. This verifies one complete cold cycle with the current Python usbfs implementation. Earlier failures remain unexplained; this result does not establish that the transport change caused recovery. The comparisons below are historical.
