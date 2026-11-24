@@ -1,9 +1,9 @@
 diff --git a/dlc10-init.sh b/dlc10-init.sh
 new file mode 100755
-index 0000000..6aaf6fc
+index 0000000..24a84e7
 --- /dev/null
 +++ b/dlc10-init.sh
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,85 @@
 +#!/usr/bin/env bash
 +# Fedora DLC10 volatile boot + overlay initialization and YPCB JTAG detection.
 +set -euo pipefail
@@ -77,7 +77,8 @@ index 0000000..6aaf6fc
 +if ! python3 "$stage2" --device "$node" --helper "$helper" --overlay "$overlay" \
 +    --timeout 10000 --verbose >"$logs/overlay.log" 2>&1; then
 +    tail -20 "$logs/overlay.log" >&2
-+    die 'Overlay upload failed; replug before retrying.'
++    bus=${node#/dev/bus/usb/}; bus=${bus%%/*}; dev=${node##*/}
++    die "Overlay upload failed; try 'usbreset ${bus}/${dev}', then rerun; if it persists, replug the DLC10."
 +fi
 +sleep 1
 +if ! "$ofl" --cable xilinxPlatformCableUsb "${misc_device[@]}" \
