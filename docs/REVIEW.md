@@ -6,6 +6,16 @@ checked the fixes and project inventory. Independent SoC checkouts were read
 for context and evidence; fixes here do not claim a full code audit of all 13
 projects or modify those repositories.
 
+## Later DLC10 change (2026-11-25)
+
+The DLC10 wrapper and guide were updated after this review to document the
+`usbreset <bus>/<device>` recovery before a physical replug; both packaging
+patches were regenerated. The `DLC10_OPENFPGALOADER_DEBUG.md` and
+`dlc10-init.sh` hashes recorded in
+`build/review-20261023/validation.json` are historical and do not describe the
+current files. The 2026-10-23 results in this document remain the review of
+that date.
+
 ## Fixed findings
 
 | Area | Defect and correction |

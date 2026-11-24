@@ -44,6 +44,7 @@ receipts, limitations and project-specific stop/pause instructions.
   firmware/              locally supplied proprietary firmware, ignored
   build/                  local runtime locks/output, ignored
   migration-receipts/     historical recovery material, ignored
+  xpcu-xvcd/              untracked third-party XVCD reference; not the initializer
 ```
 
 The current workspace has no `~/ypcb_ref`, `projects/openTPU`, or
@@ -60,8 +61,11 @@ project's instructions before invoking a build or hardware command.
 The DLC10 initializer needs the independent `openFPGALoader` clone,
 `ref/fxload/a3load.hex`, the tracked stage2 helper and locally supplied firmware
 whose hashes it checks. Read [the DLC10 guide](DLC10_OPENFPGALOADER_DEBUG.md)
-for prerequisites and the historical cold/warm initialization evidence.
-Initialization writes cable RAM and scans JTAG; it is not an offline check.
+for prerequisites, the historical cold/warm initialization evidence and the
+USB-reset recovery note. Initialization writes cable RAM and scans JTAG; it is
+not an offline check. The untracked `xpcu-xvcd/` tree is a third-party XVCD
+reference; its simple `sudo fxload` recipe is not the staged YPCB procedure, so
+use `dlc10-init.sh`.
 
 [`repositories.json`](repositories.json) preserves the original restoration
 bases. Its revisions are not a live project inventory. See

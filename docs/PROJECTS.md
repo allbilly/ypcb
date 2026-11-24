@@ -18,7 +18,7 @@ signoff. USB enumeration, IDCODE and INIT/DONE are separate from computation.
 
 | Project and location | Implemented scope | Recorded result and remaining boundary | Start with |
 | --- | --- | --- | --- |
-| **OpenTPU** — `~/openTPU` | Full accelerator, compiler/runtime, dual DDR channels and JTAG/PCIe paths | Fixed-clock `c0182800`/`c0182863` artifacts and recorded local JTAG/TinyStories and Mac LFM/Qwen results remain preserved. The `c01848` runtime-clock effort was **abandoned on October 22**; latest `c0184812` passed source/synthesis/model checks but was never admitted to P&R and has no bitstream. Compiled `c0182863` retains later-discovered Gray-counter/pending-count reset corners despite its historical LFM/Qwen passes. Do not revive the abandoned effort from an old resume table. | `HANDOFF.md`, `docs/bitstreams.md`, `docs/mac_c0182800.md`, `docs/mac_c0182863.md`, `tools/ypcb.py` |
+| **OpenTPU** — `~/openTPU` | Full accelerator, compiler/runtime, dual DDR channels and JTAG/PCIe paths | Fixed-clock `c0182800`/`c0182863` artifacts and recorded local JTAG/TinyStories and Mac LFM/Qwen results were preserved at the 2026-10-23 snapshot. The `c01848` runtime-clock effort was **abandoned on October 22**; latest `c0184812` passed source/synthesis/model checks but was never admitted to P&R and has no bitstream. Compiled `c0182863` retains later-discovered Gray-counter/pending-count reset corners despite its historical LFM/Qwen passes. Do not revive the abandoned effort from an old resume table. | `HANDOFF.md`, `docs/bitstreams.md`, `docs/mac_c0182800.md`, `docs/mac_c0182863.md`, `tools/ypcb.py` |
 | **KohakuTPU** — `~/KohakuTPU` | Full RV64/mesh/matrix/vector accelerator with DDR and both host paths | October 21 snapshot is `PREPARED_NO_VIVADO`: 165 frozen files and 69 board-tool tests. Previous reset-isolated routing failed with 41,092 overlaps. Earlier AltSpread image passed offline checks and SRAM configuration, but PCIe PERST held the memory/debug clock path in reset. New reset/CDC source needs fresh synthesis; DDR, compute and FPGA inference remain unqualified. Work is paused. | `progress.md`, `boards/ypcb-00338/README.md` |
 | **Vortex** — `~/vortex` | RISC-V GPGPU, CH1 DDR, JTAG/PCIe transport and Blackwell-like tensor profile | Preceding frozen image passed **53 physical command checks** and a **457-check completion audit**, including all five basic example scripts, 21 study cases and 22 format/shape cases. The newer reset/PIO/LR-SC work has separate qualification; its physical queue was unarmed in the inspected state. Physical PCIe, full-capacity DDR soak and complete external DDR I/O timing are not established by that audit. | `progress.md`, `hw/syn/xilinx/ypcb/`, `examples/README.md`, `build_ypcb_blackwell_fixed32/goal-state.json` |
 | **ET-SOC / CORE-ET** — `~/etsoc` | Single Minion/VPU FPGA integration with CH1 DDR and an external llama.cpp backend; separate SysEmu experiments | October 21 receipt records normal upstream `llama-cli`, eight TinyStories tokens matching CPU control and **279 physical JTAG matrix dispatches**. Other operations stay on CPU. Combined JTAG/PCIe image has offline and JTAG evidence; physical PCIe control/DMA remains unqualified. This is not a complete ET-SOC1 chip implementation. | `examples/fpga/README.md`, `docs/llama.md`, `docs/mac-etsoc-pcie-handoff.md` |
@@ -48,7 +48,8 @@ or hardware test.
 | Bonetto | `build/fedora-simulation-results.json`; `build/fedora-first-bitstream-check.json`; `build/vivado-ddr3-ch1-2gib-access-20261017T202400Z/build-manifest.json` | Historical BRAM checks; separate newer CH1 candidate is `BITSTREAM_GENERATED_TIMING_NOT_MET`, not a qualified DDR image. |
 | TiferKing | `build/fedora-baseline/vivado-bitstream-check-live-20261010T1017HKT.json`; `build/fedora-microblaze/hardware-20261010T135515978852Z/result.json` | Supplied image identity/structure and the incomplete later CPU launch. |
 
-These eleven retained bitstreams were read and SHA256-checked during this survey:
+At the 2026-10-23 snapshot, these eleven retained bitstreams were read and
+SHA256-checked:
 
 | Project | Image path inside checkout | SHA256 |
 | --- | --- | --- |
@@ -63,6 +64,11 @@ These eleven retained bitstreams were read and SHA256-checked during this survey
 | tiny-tpu | `ypcb_demo/artifacts/build-20261016T102846491634Z/tiny_tpu_ypcb.bit` | `b377cee1dc3082ab6de7cced229a1538bfa987335cfa5dc8cbd63a9268ecae42` |
 | Bonetto first BRAM | `boards/ypcb-00338/build/bonetto_soc_ypcb00338_jtag_bram_first.bit` | `dbde7024a7e7e9485944cdedc3087384d7ac48d3357e5ce6d7d7d892067245dc` |
 | Bonetto CH1 (timing failed) | `build/vivado-ddr3-ch1-2gib-access-20261017T202400Z/bonetto_ddr3_ch1_2gib_access.bit` | `2d2e113f381f090eb9062e467765a68e8870befa8401962c07f860030040e2d3` |
+
+> **2026-11-25 spot check:** the two OpenTPU paths above are no longer present
+> in the live `~/openTPU` checkout; the other nine paths still exist and match
+> their recorded hashes. This table is the 2026-10-23 inventory observation, not
+> a current file listing.
 
 ## References, alternate checkouts and support
 

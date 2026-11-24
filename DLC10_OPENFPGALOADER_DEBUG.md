@@ -1,6 +1,6 @@
 # DLC10 / openFPGALoader firmware-init handoff
 
-Started: 2026-09-16; source review updated: 2026-10-23. Board: YPCB-00338 / XC7K480T. Cable: Xilinx Platform Cable USB II (DLC10). Historical test host: Fedora 44, kernel `7.0.9-205.fc44.x86_64`.
+Started: 2026-09-16; source review updated: 2026-10-23; USB reset note: 2026-11-25. Board: YPCB-00338 / XC7K480T. Cable: Xilinx Platform Cable USB II (DLC10). Historical test host: Fedora 44, kernel `7.0.9-205.fc44.x86_64`.
 
 ## Current source and offline checks
 
